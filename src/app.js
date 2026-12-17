@@ -3,8 +3,13 @@
 const feedVulns = document.querySelector('.card');
 
 
-fetch('http://localhost:5550/results')
-    .then(response => {return response.json()})
+fetch('/api/results')
+    .then(response => {
+        if (!response.ok) {
+            throw new Error(`Unable to load CISA alerts (${response.status})`)
+        }
+        return response.json()
+    })
     .then(data => {
         data.forEach(vulnerability => {
             const vulnTitle = `<h2>` + vulnerability.title + `</h2>`

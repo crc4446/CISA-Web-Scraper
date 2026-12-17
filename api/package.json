@@ -1,0 +1,9 @@
+{
+  "name": "cisa-web-scraper-api",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "axios": "^0.26.1",
+    "cheerio": "^1.0.0-rc.10"
+  }
+}
